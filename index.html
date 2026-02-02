@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Text Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-blue-800 to-gray-900 min-h-screen flex items-center justify-center">
+
+
+
+<!-- modal -->
+
+
+<div
+  id="glassModal"
+  class="fixed inset-0 hidden flex items-center justify-center backdrop-blur-md bg-white/5 z-50"
+>
+
+  <!-- Modal Box -->
+  <div
+    class="w-[90%] max-w-md rounded-2xl p-6
+           bg-white/10 border border-white/20
+           shadow-2xl text-white"
+  >
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-semibold tracking-wide">
+        Test Summary
+      </h2>
+      <button class="text-2xl font-bold text-white/70 hover:text-red-400" 
+      onclick="closeModal(); clearTest();"
+>
+        &times;
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="space-y-3 text-sm">
+      <div class="flex justify-between">
+        <span>Total Words</span>
+        <span id="MyQuestionTotalWords" class="font-semibold"></span>
+      </div>
+
+      <div class="flex justify-between">
+        <span>Correct</span>
+        <span id="myResultCorrectedWords" class="text-green-400 font-semibold"></span>
+      </div>
+
+      <div class="flex justify-between">
+        <span>Wrong</span>
+        <span id="myResultWrongWords" class="text-red-400 font-semibold"></span>
+      </div>
+
+      <div class="flex justify-between">
+        <span>Speed</span>
+        <span id="MyResultSpeed" class="text-blue-400 font-semibold"></span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-6 flex gap-3">
+      
+
+      <button
+      onclick="closeModal(); clearTest();"
+
+        class="w-full py-2 rounded-xl
+               bg-white/10 hover:bg-white/20
+               backdrop-blur-sm transition"
+      >
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- modal end -->
+
+
+
+
+
+  <div class="bg-gray-800 relative w-full max-w-lg p-8  rounded-3xl shadow-2xl space-y-6">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-extrabold text-center text-white drop-shadow-md">
+      Random Text Generator
+    </h1>
+
+    <!-- Input -->
+     <div id="topdiv" class="w-full space-y-4">
+
+       <div class="flex gap-3 justify-center items-center">
+         <input 
+           id="lengthInput"
+           type="number"
+           placeholder="Enter number of words"
+           class="w-2/3 border border-gray-600 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white shadow-sm"
+         />
+         <button 
+         id="Generatebtn"
+           class="bg-blue-600 text-white py-3 px-6 rounded-xl font-semibold shadow-md
+                  hover:bg-teal-500 hover:scale-105 transition-transform duration-200 ease-in-out">
+           Generate
+         </button>
+       </div>
+   
+       <!-- Result -->
+       <p id="random" class="bg-gray-700 text-white p-4 rounded-xl text-center font-semibold break-words h-200 overflow-auto max-h-[200px] min-h-[60px]">
+         Your random text will appear here
+       </p>
+       <div class="flex items-center gap-2">
+  <input 
+      type="number" 
+      id="TimerSetup" 
+      value="60" 
+      class="w-24 border border-gray-600 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-700 text-white shadow-sm"
+  />
+  <span class="text-white font-semibold">seconds</span>
+</div>
+
+
+     </div>
+
+
+
+<!-- test div -->
+ <!-- Typing Test Section -->
+<div id="testSection" class="hidden bg-gray-900 p-6 rounded-3xl shadow-2xl space-y-4 mt-6">
+
+  <!-- Timer -->
+  <div class="text-center text-2xl font-bold text-green-400">
+    ⏱️ Time: <span id="timerSeconds">60</span>s
+  </div>
+
+  <!-- Test Text (Hard Coded) -->
+  <div id="questiondiv" class="bg-gray-700 text-white p-4 max-h-[200px] overflow-auto rounded-xl text-sm leading-relaxed">
+    
+  </div>
+
+  <!-- Textarea -->
+  <textarea
+    id="AsnswerBox"
+    placeholder="Start typing here..."
+    class="w-full h-32 p-4 rounded-xl bg-gray-800 text-white
+           focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+  ></textarea>
+
+  <!-- Buttons -->
+  <div class="flex gap-3 justify-center">
+    <button
+      id="clearTestBtn"
+      class="bg-red-600 text-white py-2 px-5 rounded-xl font-semibold
+             hover:bg-red-500 hover:scale-105 transition">
+      Exit Test
+    </button>
+
+    <button
+      id="resetTestBtn"
+      class="bg-blue-600 text-white py-2 px-5 rounded-xl font-semibold
+             hover:bg-blue-500 hover:scale-105 transition">
+      Reset Test
+    </button>
+    <button
+      id="endTestBtn"
+      class="bg-green-600 text-white py-2 px-5 rounded-xl font-semibold
+             hover:bg-green-500 hover:scale-105 transition">
+      End Test
+    </button>
+  </div>
+
+</div>
+
+ <!-- test div end -->
+
+
+
+
+
+    <div class="flex gap-3">
+
+      <button id="remove_txt_btn" class="hidden bg-red-600 text-white py-3 px-6 rounded-xl font-semibold shadow-md
+                 hover:bg-red-500 hover:scale-105 transition-transform duration-200 ease-in-out">remove</button>
+
+      <button id="start_test_btn" class="hidden bg-yellow-600 text-white py-3 px-6 rounded-xl font-semibold shadow-md
+                 hover:bg-yellow-500 hover:scale-105 transition-transform duration-200 ease-in-out">Start Test</button>
+
+    </div>
+
+
+  </div>
+  <script src="script.js"></script>
+
+</body>
+</html>
